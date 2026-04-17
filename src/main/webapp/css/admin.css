@@ -1,0 +1,193 @@
+@charset "UTF-8";/* ============================================================
+   BYD AutoHub – Admin Panel Stylesheet
+   CS5003NI Coursework
+   ============================================================ */
+
+/* ---------- Admin Layout ---------- */
+.admin-body {
+    background: #f1f5f9;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.admin-sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-logo {
+    padding: 1.5rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 0.5rem;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.75rem;
+    gap: 0.15rem;
+    flex: 1;
+}
+
+.admin-nav a {
+    display: block;
+    padding: 0.65rem 1rem;
+    color: #94a3b8;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    transition: background 0.18s ease, color 0.18s ease;
+    text-decoration: none;
+}
+
+.admin-nav a:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.admin-nav a.active { background: rgba(0,160,227,0.15); color: #00a0e3; font-weight: 600; }
+.admin-nav .nav-logout { color: #f87171; margin-top: auto; }
+.admin-nav .nav-logout:hover { background: rgba(248,113,113,0.1); }
+.nav-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 0.75rem 0; }
+
+/* ---------- Main Content ---------- */
+.admin-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.admin-topbar {
+    background: #fff;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.admin-topbar h1 { font-size: 1.3rem; }
+.admin-user { font-size: 0.9rem; color: #64748b; }
+
+.admin-body-content {
+    flex: 1;
+    padding: 1.75rem 2rem;
+    overflow-y: auto;
+}
+
+/* ---------- Stat Cards ---------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid transparent;
+}
+
+.stat-blue   { border-color: #00a0e3; }
+.stat-green  { border-color: #16a34a; }
+.stat-orange { border-color: #d97706; }
+.stat-purple { border-color: #7c3aed; }
+
+.stat-icon { font-size: 2rem; }
+
+.stat-info h3 { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+.stat-info p  { font-size: 0.85rem; color: #64748b; margin-top: 0.2rem; }
+
+/* ---------- Admin Cards ---------- */
+.admin-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 1.5rem;
+}
+
+.admin-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+.admin-card-header h2 { font-size: 1.1rem; }
+
+/* ---------- Quick Links ---------- */
+.quick-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+.quick-link {
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e2330;
+    transition: all 0.18s ease;
+    text-decoration: none;
+}
+.quick-link:hover { border-color: #00a0e3; color: #00a0e3; background: #eff6ff; }
+
+/* ---------- Badge Count ---------- */
+.badge-count {
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+}
+
+/* ---------- Inline form (orders) ---------- */
+.inline-form { display: flex; align-items: center; gap: 0.5rem; }
+
+.select-sm {
+    padding: 0.3rem 0.6rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: #fff;
+    color: #1e2330;
+    cursor: pointer;
+    outline: none;
+}
+.select-sm:focus { border-color: #00a0e3; }
+
+.actions-cell { white-space: nowrap; }
+
+/* ---------- Responsive Admin ---------- */
+@media (max-width: 900px) {
+    .admin-sidebar { display: none; }
+    .admin-layout  { flex-direction: column; }
+    .admin-body-content { padding: 1rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 520px) {
+    .stats-grid         { grid-template-columns: 1fr; }
+    .admin-topbar       { padding: 0.75rem 1rem; }
+    .inline-form        { flex-direction: column; align-items: flex-start; }
+}
